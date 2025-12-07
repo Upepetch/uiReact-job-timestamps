@@ -1,0 +1,245 @@
+body, html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* margin: 0; - to reset */
+}
+
+
+/* Implement a dark mode toggle and create alternate styles for dark mode. */
+.App {
+  background-color: #f5f5f5;
+  color: #222;
+}
+
+
+.app-dark-mode {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+}
+
+
+.dark-mode-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+
+.dark-mode-toggle > button {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: inherit;
+  transition: transform 0.3s ease; 
+}
+
+
+.dark-mode-toggle button:hover {
+  transform: scale3d(1.2, 1.2, 1);
+}
+
+
+
+.head-top {
+  display: grid;
+  grid-template-rows: 150px auto;
+}
+
+
+.form-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid black;
+}
+
+
+.form-header > form {
+  width: 40%;
+}
+
+.form-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+ 
+}
+
+.bottom-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.tag {
+  font-size: 12px;
+  background-color: rgb(8, 124, 116);
+  font-weight: 300;
+  padding: 4px 10px; 
+  margin-right: 10px;
+}
+
+
+.tag:focus {
+  outline: none;
+  border: 2px;
+  box-shadow: 0 0 5px rgba(0, 77, 145, 0.5);
+}
+
+
+.tag:active {
+  outline: none;
+  border: 2px;
+  box-shadow: 0 0 5px rgba(145, 0, 0, 0.893);
+}
+
+
+.bot-in {
+  font-size: 12px;
+  font-weight: 400;
+  padding: 10px 40px;
+  border: 1px solid black;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  margin-top: 5px;
+  width: 87%;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.bot-in:focus {
+ outline:none;
+ border: 0.2px solid #007bff;
+ box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+ /* animation: pulse 2s ease infinite; infinite means it loops forever */
+ animation: pulse 0.6s ease;
+}
+
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.5);
+    transform: scale(1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+    transform: scale(0.98);
+  }
+}
+
+
+.bot-in:active {
+ border: 2px solid #28a745;
+ box-shadow: 0 0 6px rgba(40, 167, 69, 0.5);
+}
+
+
+.job-status {
+  font-size: 12px;
+  font-weight: 300;
+  border: 1px solid #999;
+  width: 135px;
+  height: 20px;
+  padding: 0px 5px;
+}
+
+.submit-data {
+  font-size: 14px;
+  font-weight: 500;
+  height: 30px;
+  background-color: darkgreen;
+  color: #fff;
+  padding: 7px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-left: 15px;
+}
+
+
+.submit-data:hover {
+  background-color:  rgb(8, 124, 85);
+  border: 2px solid gray;
+  transform: scale(1.04);
+}
+
+.submit-data:active {
+border: 2px solid orange;
+box-shadow: 0 0 6px rgba(40, 167, 69, 0.5);
+
+}
+
+/* To disable the buttton */
+.submit-data.disabled {
+ background-color: #ccc;
+ cursor: not-allowed;
+ opacity: 0.6;
+
+}
+
+.message-error{
+  color: red;
+  margin-top: 10px;
+}
+
+.message-success {
+  color: green;
+  margin-top: 10px;
+  animation: fadeOut 2s ease-in-out forwards;
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1;}
+  80% { opacity: 1;}
+  100% { opacity: 0;}
+}
+
+ /* Respopnsive styles */
+
+
+@media (max-width: 748px) {
+  .form-header > form {
+    width: 100%;
+  }
+
+  ::placeholder {
+    font-size: 16px;
+  }
+
+  .form-details {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bottom-line {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .job-status, .submit-data {
+    width: 100%;
+  }
+
+  .bot-in {
+    width: 84%;
+  }
+
+.submit-data {
+ margin-right: 18px;
+}
+}
+
+
+footer {
+  background-color: #222;
+  margin-top: auto;
+  color: white;
+  text-align: center;
+  padding: 10px;
+} 
